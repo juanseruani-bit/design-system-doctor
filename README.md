@@ -10,7 +10,9 @@ When teams use AI coding agents (Cursor, Claude Code, Antigravity) to build or p
 
 100% deterministic, 100% local (zero source code ever leaves your machine), and built for real multi-platform and single-app codebases.
 
-> **Interactive visual guide (ES / EN):** open [`docs/index.html`](./docs/index.html) (or publish `/docs` with GitHub Pages) for a visual walkthrough + live demo report ([`docs/demo-report.html`](./docs/demo-report.html)).
+> **Interactive visual guide (ES / EN):** [juanseruani-bit.github.io/design-system-doctor](https://juanseruani-bit.github.io/design-system-doctor/)  
+> **Live demo HTML report:** [juanseruani-bit.github.io/design-system-doctor/demo-report.html](https://juanseruani-bit.github.io/design-system-doctor/demo-report.html)  
+> *(Local offline copies live in [`docs/index.html`](./docs/index.html) and [`docs/demo-report.html`](./docs/demo-report.html)).*
 
 ---
 
