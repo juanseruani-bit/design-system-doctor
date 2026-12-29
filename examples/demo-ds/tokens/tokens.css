@@ -1,0 +1,9 @@
+:root {
+  --kora-spacing-xs: 4px;
+  --kora-spacing-sm: 8px;
+  --kora-spacing-md: 16px;
+  --kora-spacing-lg: 24px;
+  --kora-radius-sm: 6px;
+  --kora-radius-md: 10px;
+  --kora-radius-full: 9999px;
+}

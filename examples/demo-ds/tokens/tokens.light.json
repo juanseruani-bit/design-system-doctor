@@ -1,0 +1,51 @@
+{
+  "bg": {
+    "canvas": "#FFFFFF",
+    "surface": "#F8FAFC",
+    "subtle": "#F1F5F9",
+    "overlay": "rgba(15, 23, 42, 0.5)"
+  },
+  "text": {
+    "primary": "#0F172A",
+    "secondary": "#475569",
+    "muted": "#64748B",
+    "inverse": "#FFFFFF"
+  },
+  "border": {
+    "default": "#E2E8F0",
+    "strong": "#CBD5E1",
+    "focus": "#6366F1",
+    "error": "#DC2626"
+  },
+  "action": {
+    "primary": "#6366F1",
+    "primaryHover": "#4F46E5",
+    "primaryText": "#FFFFFF",
+    "secondaryBg": "#EEF2FF",
+    "secondaryText": "#4338CA",
+    "danger": "#DC2626",
+    "dangerText": "#FFFFFF"
+  },
+  "feedback": {
+    "success": {
+      "surface": "#ECFDF5",
+      "border": "#A7F3D0",
+      "text": "#047857"
+    },
+    "warning": {
+      "surface": "#FFFBEB",
+      "border": "#FDE68A",
+      "text": "#B45309"
+    },
+    "danger": {
+      "surface": "#FEF2F2",
+      "border": "#FECACA",
+      "text": "#B91C1C"
+    },
+    "info": {
+      "surface": "#EFF6FF",
+      "border": "#BFDBFE",
+      "text": "#1D4ED8"
+    }
+  }
+}

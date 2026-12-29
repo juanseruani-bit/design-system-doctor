@@ -1,0 +1,20 @@
+{
+  "name": "Kora UI (Demo Design System)",
+  "tokens": ["tokens/"],
+  "components": [
+    {
+      "platform": "web",
+      "packageName": "@kora/web",
+      "paths": ["packages/web/components"]
+    },
+    {
+      "platform": "mobile",
+      "packageName": "@kora/mobile",
+      "paths": ["packages/mobile/components"]
+    }
+  ],
+  "designMd": "DESIGN.md",
+  "adrDir": "docs/adr",
+  "changelog": "CHANGELOG.md",
+  "ignore": ["__tests__", ".stories."]
+}

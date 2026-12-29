@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+ds-doctor-report.html
+ds-doctor-report.json

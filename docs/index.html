@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>design-system-doctor — Guía Visual de Uso</title>
+  <style>
+    :root {
+      --canvas: #141b23;
+      --canvas-deep: #0f151c;
+      --surface-dark: rgba(130, 172, 255, 0.05);
+      --surface-dark-hover: rgba(130, 172, 255, 0.09);
+      --hairline: rgba(255, 255, 255, 0.11);
+      --hairline-strong: rgba(255, 255, 255, 0.22);
+      --text: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.78);
+      --text-dim: #8b9bb0;
+
+      --blue: #006deb;
+      --blue-hover: #005cc7;
+      --cyan: #1ea7fd;
+      --orange: #fc521f;
+      --magenta: #ff4785;
+      --green: #66bf3c;
+      --pastel-green: #c6f0a3;
+      --amber: #f59e0b;
+
+      --light-bg: #ffffff;
+      --light-subtle: #f6f9fc;
+      --light-border: #e3e8ee;
+      --light-text: #1c2430;
+      --light-muted: #5b697c;
+
+      --shadow-mockup:
+        0 1px 3px rgba(0, 0, 0, 0.14),
+        0 12px 24px rgba(0, 0, 0, 0.26),
+        0 28px 60px rgba(0, 0, 0, 0.32);
+      --shadow-float:
+        0 8px 24px rgba(0, 0, 0, 0.24),
+        0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Nunito Sans", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--canvas);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .skip {
+      position: absolute; left: -9999px;
+    }
+    .skip:focus {
+      left: 16px; top: 16px; z-index: 100;
+      background: var(--blue); color: #fff;
+      padding: 8px 14px; border-radius: 999px; font-weight: 700;
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .eyebrow {
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.24em; color: var(--text-dim); display: block;
+    }
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+    }
+    .inline-code {
+      color: var(--cyan);
+      background: rgba(30, 167, 253, 0.12);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+
+    /* ── Sticky Global Header + Sub-nav ── */
+    .header-wrap {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(20, 27, 35, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .topbar {
+      max-width: 1120px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: #fff; font-weight: 800; font-size: 16px; letter-spacing: -0.01em;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--orange), var(--magenta));
+      display: grid; place-items: center; font-size: 14px; color: #fff;
+      box-shadow: 0 4px 12px rgba(252, 82, 31, 0.35);
+    }
+    .nav {
+      display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 600;
+    }
+    .nav a { color: rgba(255, 255, 255, 0.82); white-space: nowrap; }
+    .nav a:hover { color: #fff; text-decoration: none; }
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    @media (max-width: 480px) { .nav-cta { display: none; } }
+
+    .pill-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 700;
+      border: 1px solid transparent; cursor: pointer; transition: all 160ms ease;
+      text-decoration: none; white-space: nowrap;
+    }
+    .pill-btn:hover { text-decoration: none; }
+    .pill-primary { background: var(--blue); color: #fff; }
+    .pill-primary:hover { background: var(--blue-hover); transform: translateY(-1px); }
+    .pill-outline {
+      background: transparent; color: #fff;
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+    .pill-outline:hover { background: rgba(255, 255, 255, 0.08); border-color: #fff; }
+    .pill-sm { padding: 7px 14px; font-size: 13px; }
+    .nav-cta.scrolled { background: var(--blue); border-color: var(--blue); }
+
+    /* Sub-nav strip (Chromatic integration tabs) */
+    .subnav {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(15, 21, 28, 0.65);
+    }
+    .subnav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; gap: 24px; overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .subnav-inner::-webkit-scrollbar { display: none; }
+    .subnav-item {
+      position: relative; padding: 11px 2px; font-size: 13px; font-weight: 600;
+      color: var(--text-dim); white-space: nowrap; display: inline-flex; align-items: center; gap: 7px;
+    }
+    .subnav-item.active { color: #fff; }
+    .subnav-item.active::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+      height: 3px; background: var(--cyan); border-radius: 3px 3px 0 0;
+    }
+    .sub-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+    @media (max-width: 820px) { .nav { display: none; } }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 76px 0 64px;
+      text-align: center;
+      position: relative;
+    }
+    .hero h1 {
+      margin: 0 auto 18px;
+      max-width: 820px;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .hero-sub {
+      margin: 0 auto 30px;
+      max-width: 660px;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+    .hero-ctas {
+      display: flex; justify-content: center; align-items: flex-start; gap: 14px; flex-wrap: wrap;
+      margin-bottom: 52px;
+    }
+    .cta-stack { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+    .micro-note { font-size: 12px; color: var(--text-dim); }
+
+    /* Ambient magenta-to-orange Chromatic glow behind hero browser */
+    .hero-stage {
+      position: relative;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .hero-stage::before {
+      content: "";
+      position: absolute;
+      inset: -34px -24px -18px;
+      background:
+        radial-gradient(45% 65% at 24% 38%, rgba(255, 71, 133, 0.42), transparent 72%),
+        radial-gradient(45% 65% at 78% 42%, rgba(252, 82, 31, 0.36), transparent 72%),
+        radial-gradient(40% 50% at 50% 65%, rgba(30, 167, 253, 0.18), transparent 75%);
+      filter: blur(28px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── Light-Mode macOS Browser Mockup ── */
+    .browser {
+      position: relative;
+      z-index: 1;
+      background: var(--light-bg);
+      color: var(--light-text);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-mockup);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      text-align: left;
+    }
+    .browser-bar {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 14px;
+      background: #f1f4f8;
+      border-bottom: 1px solid var(--light-border);
+    }
+    .traffic { display: flex; gap: 6px; }
+    .traffic span { width: 10px; height: 10px; border-radius: 50%; }
+    .traffic .r { background: #ff5f56; }
+    .traffic .y { background: #ffbd2e; }
+    .traffic .g { background: #27c93f; }
+    .url-pill {
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #dce3ec;
+      color: var(--light-muted);
+      font-size: 12px;
+      padding: 3px 14px;
+      border-radius: 999px;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 72%;
+    }
+    .browser-body { padding: 24px; }
+
+    /* Hero browser inside layout */
+    .hero-app {
+      display: grid; grid-template-columns: 220px 1fr; min-height: 360px;
+    }
+    @media (max-width: 740px) { .hero-app { grid-template-columns: 1fr; } }
+    .app-sidebar {
+      background: var(--light-subtle);
+      border-right: 1px solid var(--light-border);
+      padding: 16px 12px;
+      font-size: 13px;
+    }
+    .side-title {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--light-muted); padding: 6px 10px;
+    }
+    .side-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 10px; border-radius: 7px; font-weight: 600; color: var(--light-text);
+      margin-bottom: 2px;
+    }
+    .side-item.active { background: #e8f4ff; color: #005cc7; }
+    .dot-badge {
+      font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+    }
+    .dot-badge.err { background: #fee2e2; color: #b91c1c; }
+    .dot-badge.warn { background: #fef3c7; color: #b45309; }
+    .dot-badge.ok { background: #dcfce7; color: #15803d; }
+
+    .app-main { padding: 22px 24px; }
+    .app-main-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding-bottom: 16px; border-bottom: 1px solid var(--light-border); margin-bottom: 18px;
+    }
+    .score-chip {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #f0f7ff; border: 1px solid #cce3ff; padding: 6px 12px; border-radius: 10px;
+    }
+    .score-chip strong { font-size: 20px; color: #005cc7; line-height: 1; }
+    .score-chip span { font-size: 11px; color: var(--light-muted); display: block; }
+
+    .mini-pillars {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
+    }
+    @media (max-width: 520px) { .mini-pillars { grid-template-columns: 1fr; } }
+    .mp-box {
+      border: 1px solid var(--light-border); border-radius: 10px; padding: 11px 13px; background: #fff;
+    }
+    .mp-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .mp-track { height: 6px; background: #e8edf3; border-radius: 999px; overflow: hidden; }
+    .mp-fill { height: 100%; border-radius: 999px; }
+
+    .finding-strip {
+      display: flex; flex-direction: column; gap: 8px; font-size: 12.5px;
+    }
+    .f-row {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 8px 10px; border-radius: 8px; background: var(--light-subtle); border: 1px solid var(--light-border);
+    }
+
+    /* Floating zoom callout card */
+    .floating-callout {
+      position: absolute;
+      right: -18px;
+      bottom: -22px;
+      z-index: 4;
+      background: #ffffff;
+      color: var(--light-text);
+      border: 1px solid var(--light-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow-float);
+      display: flex; align-items: center; gap: 12px;
+      max-width: 290px;
+    }
+    @media (max-width: 820px) {
+      .floating-callout { position: static; margin: 14px auto 0; max-width: 100%; }
+    }
+    .pulse-ring {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #e8f8e1; color: #2d7a12;
+      display: grid; place-items: center; font-weight: 800; flex-shrink: 0;
+    }
+
+    /* ── Works-with Monochrome Strip ── */
+    .trust-strip {
+      padding: 26px 0 64px;
+      border-bottom: 1px solid var(--hairline);
+      text-align: center;
+    }
+    .trust-logos {
+      display: flex; justify-content: center; align-items: center; gap: 36px; flex-wrap: wrap;
+      margin-top: 16px;
+      color: rgba(255, 255, 255, 0.45);
+      font-weight: 800; font-size: 16px; letter-spacing: -0.01em;
+    }
+
+    /* ── Generic Section Spacing & Headers ── */
+    .section { padding: 88px 0; border-bottom: 1px solid var(--hairline); }
+    .section-no-border { padding: 88px 0; }
+    .section h2 {
+      margin: 0 0 14px;
+      font-size: clamp(26px, 3.6vw, 40px);
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-lead {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+
+    .split-head {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end;
+      margin-bottom: 42px;
+    }
+    @media (max-width: 780px) { .split-head { grid-template-columns: 1fr; gap: 16px; } }
+
+    .asymmetric {
+      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr); gap: 48px; align-items: center;
+    }
+    @media (max-width: 860px) { .asymmetric { grid-template-columns: 1fr; gap: 32px; } }
+
+    /* ── 3-column Feature Grids with Chromatic-style Mini Geometric Icons ── */
+    .feat-grid-3 {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 28px;
+      margin-top: 52px;
+    }
+    @media (max-width: 780px) { .feat-grid-3 { grid-template-columns: 1fr; gap: 24px; } }
+    .feat-item h3 { margin: 12px 0 6px; font-size: 16px; font-weight: 700; color: #fff; }
+    .feat-item p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
+
+    .geo-icon {
+      width: 36px; height: 36px; border-radius: 9px; position: relative;
+      display: inline-grid; place-items: center; font-size: 16px; font-weight: 800;
+    }
+    .geo-cyan { background: rgba(30, 167, 253, 0.16); color: var(--cyan); border: 1px solid rgba(30, 167, 253, 0.35); }
+    .geo-orange { background: rgba(252, 82, 31, 0.16); color: var(--orange); border: 1px solid rgba(252, 82, 31, 0.35); }
+    .geo-magenta { background: rgba(255, 71, 133, 0.16); color: var(--magenta); border: 1px solid rgba(255, 71, 133, 0.35); }
+    .geo-green { background: rgba(102, 191, 60, 0.16); color: var(--green); border: 1px solid rgba(102, 191, 60, 0.35); }
+    .geo-amber { background: rgba(245, 158, 11, 0.16); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .geo-violet { background: rgba(139, 92, 246, 0.18); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.38); }
+
+    /* CLI Box */
+    .cli-pill {
+      margin-top: 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #0c1117; border: 1px solid var(--hairline-strong);
+      border-radius: 10px; padding: 11px 14px;
+      font-family: "SFMono-Regular", Consolas, monospace; font-size: 13px; color: #e2e8f0;
+      overflow-x: auto;
+    }
+    .copy-mini {
+      background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+      flex-shrink: 0; font-family: inherit;
+    }
+    .copy-mini:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* ── Full-Bleed 50/50 Pastel-Green Split Band (Signature Chromatic section) ── */
+    .split-band {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--hairline);
+    }
+    @media (max-width: 860px) { .split-band { grid-template-columns: 1fr; } }
+    .split-left {
+      padding: 84px 48px 84px max(24px, calc((100vw - 1120px) / 2 + 24px));
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    @media (max-width: 860px) { .split-left { padding: 64px 24px; } }
+    .split-left h2 {
+      margin: 10px 0 16px; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.18; font-weight: 800;
+    }
+    .split-right {
+      background: var(--pastel-green);
+      padding: 64px 36px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .score-card-white {
+      background: #ffffff; color: var(--light-text);
+      border-radius: 14px; padding: 26px 28px; width: 100%; max-width: 460px;
+      box-shadow: 0 16px 40px rgba(20, 27, 35, 0.16);
+    }
+    .score-bars {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: end;
+      height: 170px; padding: 14px 8px 0; border-bottom: 1px solid var(--light-border); margin-bottom: 14px;
+    }
+    .s-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .s-val { font-size: 12px; font-weight: 800; color: #005cc7; }
+    .s-bar { width: 100%; max-width: 48px; border-radius: 8px 8px 2px 2px; background: linear-gradient(180deg, #1ea7fd, #006deb); }
+    .s-lbl { font-size: 11px; font-weight: 700; color: var(--light-muted); text-align: center; line-height: 1.2; padding-bottom: 10px; }
+
+    .maturity-mini {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 22px;
+    }
+    .mat-pill {
+      background: var(--surface-dark); border: 1px solid var(--hairline);
+      border-radius: 8px; padding: 8px 11px; font-size: 12px;
+    }
+    .mat-pill strong { color: #fff; display: block; }
+    .mat-pill span { color: var(--text-dim); }
+
+    /* ── Connector Eyebrow Diagram (CODE ────> DESIGN.MD) ── */
+    .connector-bar {
+      display: flex; align-items: center; gap: 18px; margin-bottom: 22px;
+    }
+    .connector-line {
+      flex: 1; height: 2px;
+      background: linear-gradient(90deg, var(--orange), var(--cyan));
+      position: relative;
+    }
+    .connector-line::after {
+      content: ""; position: absolute; right: 0; top: -4px;
+      border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+      border-left: 8px solid var(--cyan);
+    }
+
+    /* Diff mockup (Baseline vs Synced) */
+    .diff-grid {
+      display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--light-border);
+    }
+    @media (max-width: 720px) { .diff-grid { grid-template-columns: 1fr; } }
+    .diff-pane { padding: 20px 22px; }
+    .diff-pane:first-child { border-right: 1px solid var(--light-border); background: #fafbfd; }
+    @media (max-width: 720px) { .diff-pane:first-child { border-right: none; border-bottom: 1px solid var(--light-border); } }
+    .diff-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .diff-tag.base { background: #e8edf3; color: #475569; }
+    .diff-tag.latest { background: #e6f7df; color: #2b7a11; }
+    .diff-code {
+      font-family: "SFMono-Regular", Consolas, monospace; font-size: 12.5px; line-height: 1.65;
+    }
+    .dl { padding: 2px 8px; border-radius: 4px; display: block; }
+    .dl.add { background: rgba(102, 191, 60, 0.22); color: #1b5208; font-weight: 700; }
+    .dl.rem { background: rgba(239, 68, 68, 0.14); color: #991b1b; text-decoration: line-through; }
+    .dl.lock { background: #eef6ff; color: #0b4a99; margin-top: 8px; }
+    .dl.warn { background: #fef3c7; color: #92400e; margin-top: 8px; }
+
+    /* ── Two-Up Elevated Dark Cards (MCP & Agent Workflow) ── */
+    .two-up {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
+    }
+    @media (max-width: 800px) { .two-up { grid-template-columns: 1fr; } }
+    .dark-card {
+      background: var(--surface-dark);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+    .dark-card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 800; }
+    .dark-card p { margin: 0; font-size: 14.5px; color: var(--text-muted); }
+
+    .mini-white-ui {
+      background: #ffffff; color: var(--light-text);
+      border-radius: 10px; padding: 14px 16px; font-size: 12.5px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+    }
+    .mini-white-ui pre {
+      margin: 8px 0 0; padding: 10px; background: #f6f9fc; border: 1px solid var(--light-border);
+      border-radius: 8px; overflow-x: auto; font-size: 12px; line-height: 1.5; color: #1c2430;
+    }
+
+    /* Interactive Config Tabs */
+    .tabs-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 28px 0 14px; }
+    .tab-btn {
+      background: var(--surface-dark); color: var(--text-muted);
+      border: 1px solid var(--hairline); border-radius: 999px;
+      padding: 7px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--cyan); color: #0a1420; border-color: var(--cyan); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .code-panel {
+      background: #0c1117; border: 1px solid var(--hairline); border-radius: 12px; overflow: hidden;
+    }
+    .code-panel-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 14px; border-bottom: 1px solid var(--hairline);
+      font-size: 12px; color: var(--text-dim); font-family: "SFMono-Regular", Consolas, monospace;
+    }
+    .code-panel pre {
+      margin: 0; padding: 16px; overflow-x: auto; font-size: 13px; line-height: 1.6; color: #e2e8f0;
+    }
+
+    /* ── CI Section with 4x2 Tiles + Fading GitHub PR Check Card ── */
+    .ci-grid {
+      display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 48px; align-items: center;
+    }
+    @media (max-width: 860px) { .ci-grid { grid-template-columns: 1fr; } }
+    .tile-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px;
+    }
+    .app-tile {
+      background: var(--surface-dark); border: 1px solid var(--hairline);
+      border-radius: 10px; padding: 12px 8px; text-align: center;
+      font-size: 11.5px; font-weight: 700; color: rgba(255, 255, 255, 0.85);
+    }
+    .pr-wrap { position: relative; }
+    .pr-card {
+      background: #ffffff; color: var(--light-text);
+      border-radius: 12px; border: 1px solid var(--light-border);
+      overflow: hidden; box-shadow: var(--shadow-mockup);
+    }
+    .pr-head {
+      padding: 14px 18px; background: #f6f8fa; border-bottom: 1px solid var(--light-border);
+      display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700;
+    }
+    .pr-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 18px; border-bottom: 1px solid var(--light-border); font-size: 13px;
+    }
+    .pr-row:last-child { border-bottom: none; }
+    .pr-left { display: flex; align-items: center; gap: 10px; }
+    .chk-ok { color: #1a7f37; font-weight: 800; }
+    .chk-warn { color: #bf8700; font-weight: 800; }
+    .pr-fade {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 74px;
+      background: linear-gradient(0deg, #141b23 12%, rgba(20, 27, 35, 0) 100%);
+      pointer-events: none;
+    }
+
+    /* ── Pre-Footer CTA Band ── */
+    .cta-band {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--hairline);
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .cta-band h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); max-width: 560px; }
+    .cta-band-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* ── FAQ Accordion + Philosophy Side Card ── */
+    .faq-grid {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: 40px; align-items: start;
+      margin-top: 28px;
+    }
+    @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; } }
+    .faq-box {
+      background: var(--surface-dark);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    details.faq-item { border-bottom: 1px solid var(--hairline); }
+    details.faq-item:last-child { border-bottom: none; }
+    details.faq-item summary {
+      list-style: none;
+      padding: 18px 20px;
+      font-size: 15px; font-weight: 700; color: #fff;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "⌄"; font-size: 18px; color: var(--text-dim); transition: transform 160ms ease;
+    }
+    details.faq-item[open] summary::after { transform: rotate(180deg); color: var(--cyan); }
+    .faq-body {
+      padding: 0 20px 18px; font-size: 14px; line-height: 1.65; color: var(--text-muted);
+    }
+
+    .side-quote {
+      background: var(--surface-dark);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .side-quote blockquote {
+      margin: 0 0 18px; font-size: 19px; line-height: 1.5; font-weight: 700; color: #fff;
+    }
+    .author-row {
+      display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text-muted);
+      padding-top: 16px; border-top: 1px solid var(--hairline);
+    }
+    .avatar-badge {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      display: grid; place-items: center; font-weight: 800; color: #fff; flex-shrink: 0;
+    }
+
+    /* ── Multi-column Footer ── */
+    footer { padding: 64px 0 48px; }
+    .footer-cols {
+      display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 32px;
+      padding-bottom: 40px; border-bottom: 1px solid var(--hairline);
+    }
+    @media (max-width: 760px) { .footer-cols { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .footer-cols { grid-template-columns: 1fr; } }
+    .footer-col ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+    .footer-col a { color: var(--text-muted); }
+    .footer-col a:hover { color: #fff; text-decoration: none; }
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      font-size: 13px; color: var(--text-dim);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <!-- STICKY HEADER + SUB-NAV -->
+  <div class="header-wrap">
+    <header class="topbar">
+      <a class="brand" href="#main">
+        <span class="brand-mark" aria-hidden="true">🩺</span>
+        <span>design-system-doctor</span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#diagnostico" data-i18n="nav_scan">Diagnóstico</a>
+        <a href="#score" data-i18n="nav_score">Puntaje</a>
+        <a href="#sync" data-i18n="nav_sync">Sync seguro</a>
+        <a href="#mcp" data-i18n="nav_mcp">MCP + IA</a>
+        <a href="#ci" data-i18n="nav_ci">CI</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+      <div class="nav-right">
+        <button class="pill-btn pill-outline pill-sm" id="langToggle" type="button" aria-label="Cambiar idioma">EN</button>
+        <a class="pill-btn pill-outline pill-sm nav-cta" id="navCta" href="./demo-report.html" data-i18n="nav_cta">Ver reporte demo</a>
+      </div>
+    </header>
+    <div class="subnav" aria-label="Ecosistema compatible">
+      <div class="subnav-inner">
+        <span class="subnav-item active"><span class="sub-dot" style="background:var(--cyan)"></span>React + TypeScript</span>
+        <span class="subnav-item"><span class="sub-dot" style="background:#38bdf8"></span>Tailwind / shadcn</span>
+        <span class="subnav-item"><span class="sub-dot" style="background:#007fff"></span>MUI 7</span>
+        <span class="subnav-item"><span class="sub-dot" style="background:#a78bfa"></span>React Native</span>
+        <span class="subnav-item"><span class="sub-dot" style="background:var(--orange)"></span>CSS &amp; W3C Tokens</span>
+        <span class="subnav-item"><span class="sub-dot" style="background:var(--green)"></span>Local MCP Server</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <h1 data-i18n="hero_h1">Control anti-drift para Design Systems con IA</h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          Audita tokens, componentes y <code>DESIGN.md</code> en segundos, calcula un Agent-Readiness Score (0–100) y expone contratos reales vía MCP para que tus agentes no inventen UI.
+        </p>
+        <div class="hero-ctas">
+          <div class="cta-stack">
+            <a class="pill-btn pill-primary" href="./demo-report.html" data-i18n="hero_cta1">Abrir reporte demo interactivo</a>
+            <span class="micro-note" data-i18n="hero_micro">100% local · Open-Source · Sin enviar código</span>
+          </div>
+          <a class="pill-btn pill-outline" href="#diagnostico" data-i18n="hero_cta2">Ver cómo funciona</a>
+        </div>
+
+        <!-- Floating light-mode browser over ambient magenta/orange glow -->
+        <div class="hero-stage">
+          <div class="browser" aria-label="Vista previa del reporte de design-system-doctor">
+            <div class="browser-bar">
+              <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+              <div class="url-pill">localhost / ds-doctor-report.html</div>
+            </div>
+            <div class="hero-app">
+              <aside class="app-sidebar">
+                <div class="side-title">Kora UI · Web + Mobile</div>
+                <div class="side-item active"><span>Button</span><span class="dot-badge err">drift</span></div>
+                <div class="side-item"><span>Input</span><span class="dot-badge err">2 hex</span></div>
+                <div class="side-item"><span>DataTable</span><span class="dot-badge err">undoc</span></div>
+                <div class="side-item"><span>Badge</span><span class="dot-badge warn">Do/Don't</span></div>
+                <div class="side-item"><span>Modal</span><span class="dot-badge warn">a11y</span></div>
+                <div class="side-item"><span>Alert</span><span class="dot-badge ok">aligned</span></div>
+                <div class="side-item"><span>ListItem</span><span class="dot-badge ok">mobile</span></div>
+                <div class="side-item"><span>LegacyBanner</span><span class="dot-badge err">ghost</span></div>
+              </aside>
+              <div class="app-main">
+                <div class="app-main-top">
+                  <div>
+                    <div style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--light-muted);">Agent-Readiness Audit</div>
+                    <div style="font-size:18px;font-weight:800;">Kora UI (Demo Design System)</div>
+                  </div>
+                  <div class="score-chip">
+                    <strong>75/100</strong>
+                    <span>Level 3 · Governed</span>
+                  </div>
+                </div>
+                <div class="mini-pillars">
+                  <div class="mp-box">
+                    <div class="mp-head"><span>Zero Drift</span><span>21/30</span></div>
+                    <div class="mp-track"><div class="mp-fill" style="width:70%;background:#006deb"></div></div>
+                  </div>
+                  <div class="mp-box">
+                    <div class="mp-head"><span>Docs &amp; Governance</span><span>21/25</span></div>
+                    <div class="mp-track"><div class="mp-fill" style="width:84%;background:#66bf3c"></div></div>
+                  </div>
+                  <div class="mp-box">
+                    <div class="mp-head"><span>Semantic Tokens</span><span>17/25</span></div>
+                    <div class="mp-track"><div class="mp-fill" style="width:68%;background:#f59e0b"></div></div>
+                  </div>
+                  <div class="mp-box">
+                    <div class="mp-head"><span>States &amp; A11y</span><span>16/20</span></div>
+                    <div class="mp-track"><div class="mp-fill" style="width:80%;background:#1ea7fd"></div></div>
+                  </div>
+                </div>
+                <div class="finding-strip">
+                  <div class="f-row"><span class="dot-badge err">ERR</span><span><strong>Button</strong> tiene variante <code>outline</code> en código que falta en <code>DESIGN.md</code></span></div>
+                  <div class="f-row"><span class="dot-badge err">ERR</span><span><strong>Input.tsx:23</strong> usa <code>#DC2626</code> y <code>darken()</code> en vez de tokens semánticos</span></div>
+                  <div class="f-row"><span class="dot-badge warn">WARN</span><span><strong>Paridad Web/Mobile:</strong> <code>Button</code> mobile no incluye <code>outline</code></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-callout">
+            <div class="pulse-ring">✓</div>
+            <div style="font-size:12.5px;line-height:1.4;">
+              <strong style="display:block;" data-i18n="callout_t">Escaneo determinístico (0 tokens IA)</strong>
+              <span style="color:var(--light-muted);" data-i18n="callout_d">Probado en monorepos MUI/RN y apps Tailwind/shadcn.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. WORKS-WITH STRIP -->
+    <div class="trust-strip">
+      <div class="wrap">
+        <span class="eyebrow" data-i18n="strip_label">COMPATIBLE CON TU FLUJO DIARIO</span>
+        <div class="trust-logos">
+          <span>Antigravity</span>
+          <span>Cursor</span>
+          <span>Claude Code</span>
+          <span>GitHub Actions</span>
+          <span>TypeScript AST</span>
+          <span>W3C Tokens</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 1-COMMAND DIAGNOSTIC + 3x2 FEATURE GRID -->
+    <section class="section" id="diagnostico">
+      <div class="wrap">
+        <div class="asymmetric">
+          <div style="position:relative;">
+            <div class="browser">
+              <div class="browser-bar">
+                <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+                <div class="url-pill">terminal · ds-doctor scan</div>
+              </div>
+              <div class="browser-body" style="background:#0c1117;color:#e2e8f0;font-family:'SFMono-Regular',Consolas,monospace;font-size:12.5px;line-height:1.6;">
+                <div style="color:#94a3b8;">$ npx ds-doctor scan ./examples/demo-ds --html</div>
+                <div style="margin-top:10px;font-weight:700;color:#fff;">🩺 Kora UI <span style="color:#94a3b8;font-weight:400;">(web, mobile · 9 components · 68 tokens)</span></div>
+                <div style="margin:8px 0;color:#1ea7fd;font-weight:700;">Agent-Readiness Score: 75/100 (Level 3 · Governed)</div>
+                <div style="color:#cbd5e1;">Multi-platform parity:</div>
+                <div style="color:#94a3b8;">  Button     <span style="color:#66bf3c;">web ✓</span>   <span style="color:#66bf3c;">mobile ✓</span>   <span style="color:#fbbf24;">mobile missing [outline]</span></div>
+                <div style="color:#94a3b8;">  DataTable  <span style="color:#66bf3c;">web ✓</span>   mobile —</div>
+                <div style="color:#94a3b8;">  ListItem   web —   <span style="color:#66bf3c;">mobile ✓</span></div>
+                <div style="margin-top:10px;color:#66bf3c;">✓ HTML report written to ds-doctor-report.html</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;" data-i18n="s1_eyebrow">PASO 1 · DIAGNÓSTICO EN 1 COMANDO</span>
+            <h2 data-i18n="s1_h2">Detectá todo el desfasaje sin configurar nada</h2>
+            <p class="section-lead" data-i18n="s1_p">
+              Apuntá el escáner a tu repositorio y en segundos lee tus componentes con el compilador oficial de TypeScript, revisa tokens semánticos Light/Dark y cruza cada variante contra <span class="inline-code">DESIGN.md</span>.
+            </p>
+            <div class="cli-pill">
+              <code>npx ds-doctor scan ./examples/demo-ds --html</code>
+              <button class="copy-mini" data-copy="npx ds-doctor scan ./examples/demo-ds --html" type="button">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="feat-grid-3">
+          <div class="feat-item">
+            <span class="geo-icon geo-cyan">⚡</span>
+            <h3 data-i18n="f1_t">Auto-detección zero-config</h3>
+            <p data-i18n="f1_d">Reconoce monorepos Web/Mobile y apps shadcn/Tailwind automáticamente, o acepta un <code>ds-doctor.config.json</code> mínimo.</p>
+          </div>
+          <div class="feat-item">
+            <span class="geo-icon geo-orange">TS</span>
+            <h3 data-i18n="f2_t">AST real de TypeScript</h3>
+            <p data-i18n="f2_d">Extrae interfaces, uniones de variantes y definiciones <code>cva()</code> con precisión real (MUI, Radix, Base UI y React Native).</p>
+          </div>
+          <div class="feat-item">
+            <span class="geo-icon geo-magenta">◈</span>
+            <h3 data-i18n="f3_t">3 formatos de tokens</h3>
+            <p data-i18n="f3_d">Lee variables CSS (<code>--*</code>), JSON semántico anidado y W3C Design Tokens (<code>$value</code>), además de atrapar <code>#HEX</code> y <code>darken()</code>.</p>
+          </div>
+          <div class="feat-item">
+            <span class="geo-icon geo-green">◐</span>
+            <h3 data-i18n="f4_t">Paridad Light / Dark</h3>
+            <p data-i18n="f4_d">Detecta claves semánticas presentes en modo claro que faltan en modo oscuro antes de que rompan superficies en producción.</p>
+          </div>
+          <div class="feat-item">
+            <span class="geo-icon geo-violet">⇄</span>
+            <h3 data-i18n="f5_t">Matriz Web vs Mobile</h3>
+            <p data-i18n="f5_d">Muestra qué componentes comparten plataforma, cuáles son específicos y dónde difieren las variantes entre Web y Mobile.</p>
+          </div>
+          <div class="feat-item">
+            <span class="geo-icon geo-amber">◎</span>
+            <h3 data-i18n="f6_t">Modo enfocado sin deuda vieja</h3>
+            <p data-i18n="f6_d">Usá <code>--files</code> para auditar solo la pantalla que acabás de diseñar sin chocar contra deuda histórica del repositorio.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FULL-BLEED 50/50 PASTEL-GREEN SPLIT BAND -->
+    <section class="split-band" id="score">
+      <div class="split-left">
+        <span class="eyebrow" data-i18n="score_eyebrow">AGENT-READINESS SCORE · 0–100</span>
+        <h2 data-i18n="score_h2">¿Qué tan listo está tu Design System para agentes de IA?</h2>
+        <p class="section-lead" data-i18n="score_p">
+          Cada punto mide si un agente puede usar tu sistema hoy sin adivinar props, romper el modo oscuro ni ignorar decisiones de arquitectura. Además entrega el <strong>Top 3 de acciones rápidas</strong> que más suben el puntaje.
+        </p>
+        <div class="maturity-mini">
+          <div class="mat-pill"><strong>Level 1 · 0–39</strong><span data-i18n="m1">Base sin contrato IA</span></div>
+          <div class="mat-pill"><strong>Level 2 · 40–64</strong><span data-i18n="m2">Código sólido, falta doc viva</span></div>
+          <div class="mat-pill"><strong>Level 3 · 65–84</strong><span data-i18n="m3">Gobernado con drift menor</span></div>
+          <div class="mat-pill"><strong>Level 4 · 85–100</strong><span data-i18n="m4">Agent-Ready confiable</span></div>
+        </div>
+      </div>
+      <div class="split-right">
+        <div class="score-card-white" aria-label="Desglose de 4 pilares del puntaje">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="font-size:15px;">4 Pillars · 100 pts</strong>
+            <span class="dot-badge ok">Explainable Rubric</span>
+          </div>
+          <div class="score-bars">
+            <div class="s-col">
+              <span class="s-val">30</span>
+              <div class="s-bar" style="height:100%;"></div>
+              <span class="s-lbl" data-i18n="bar1">Cero Drift</span>
+            </div>
+            <div class="s-col">
+              <span class="s-val">25</span>
+              <div class="s-bar" style="height:83%;"></div>
+              <span class="s-lbl" data-i18n="bar2">Docs &amp; ADRs</span>
+            </div>
+            <div class="s-col">
+              <span class="s-val">25</span>
+              <div class="s-bar" style="height:83%;"></div>
+              <span class="s-lbl" data-i18n="bar3">Tokens</span>
+            </div>
+            <div class="s-col">
+              <span class="s-val">20</span>
+              <div class="s-bar" style="height:66%;"></div>
+              <span class="s-lbl" data-i18n="bar4">Estados &amp; A11y</span>
+            </div>
+          </div>
+          <div style="font-size:12.5px;color:var(--light-muted);text-align:center;" data-i18n="score_caption">
+            Pesos diseñados desde criterio de Product Design: el mayor peso premia cero desfasaje entre código y <code>DESIGN.md</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SAFE SYNC SHOWCASE (CODE ──> DESIGN.MD) -->
+    <section class="section" id="sync">
+      <div class="wrap">
+        <div class="split-head">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;" data-i18n="sync_eyebrow">PASO 2 · SINCRONIZACIÓN SEGURA</span>
+            <h2 style="margin-bottom:0;" data-i18n="sync_h2">Actualizá DESIGN.md sin pisar el criterio humano</h2>
+          </div>
+          <p class="section-lead" data-i18n="sync_p">
+            El código manda sobre <strong>qué existe</strong>; <span class="inline-code">DESIGN.md</span> guarda <strong>cuándo y cómo usarlo</strong>. Por eso <span class="inline-code">ds-doctor sync</span> muestra primero el diff en vista previa y solo actualiza bloques de inventario técnico marcados, dejando intactas tus reglas <em>Do/Don't</em>.
+          </p>
+        </div>
+
+        <div class="connector-bar" aria-hidden="true">
+          <span class="eyebrow" style="color:var(--orange);">CODE (TS + TOKENS)</span>
+          <div class="connector-line"></div>
+          <span class="eyebrow" style="color:var(--cyan);">DESIGN.MD CONTRACT</span>
+        </div>
+
+        <div class="browser">
+          <div class="browser-bar">
+            <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <div class="url-pill">ds-doctor sync ./examples/demo-ds (dry-run preview)</div>
+          </div>
+          <div class="diff-grid">
+            <div class="diff-pane">
+              <span class="diff-tag base">Before · DESIGN.md</span>
+              <div class="diff-code">
+                <span class="dl">### Button</span>
+                <span class="dl" style="color:#64748b;">&lt;!-- ds-doctor:inventory:start --&gt;</span>
+                <span class="dl">- Platforms: `web`, `mobile`</span>
+                <span class="dl rem">- Variants: `primary` | `secondary` | `ghost` | `danger`</span>
+                <span class="dl">- Sizes: `sm` | `md` | `lg`</span>
+                <span class="dl" style="color:#64748b;">&lt;!-- ds-doctor:inventory:end --&gt;</span>
+                <span class="dl lock">🔒 Do: máximo un `primary` por pantalla.<br/>🔒 Don't: usar `danger` sin confirmación.</span>
+              </div>
+            </div>
+            <div class="diff-pane">
+              <span class="diff-tag latest">Proposed Sync · Safe Diff</span>
+              <div class="diff-code">
+                <span class="dl">### Button</span>
+                <span class="dl" style="color:#64748b;">&lt;!-- ds-doctor:inventory:start --&gt;</span>
+                <span class="dl">- Platforms: `web`, `mobile`</span>
+                <span class="dl add">+ Packages: `@kora/web`, `@kora/mobile`</span>
+                <span class="dl add">+ Variants: `primary` | `secondary` | `ghost` | `danger` | `outline`</span>
+                <span class="dl">- Sizes: `sm` | `md` | `lg`</span>
+                <span class="dl" style="color:#64748b;">&lt;!-- ds-doctor:inventory:end --&gt;</span>
+                <span class="dl add">+ ### DataTable (web · comfortable | compact)</span>
+                <span class="dl lock">🔒 Reglas humanas Do/Don't 100% preservadas</span>
+                <span class="dl warn">⚠ Revisión manual: ghost `LegacyBanner` &amp; link roto `ADR-999`</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feat-grid-3">
+          <div class="feat-item">
+            <span class="geo-icon geo-green">✓</span>
+            <h3 data-i18n="sy1_t">Dry-run por defecto</h3>
+            <p data-i18n="sy1_d">Nunca sobreescribe archivos en silencio. Revisás el diff exacto y confirmás con <code>--write</code>.</p>
+          </div>
+          <div class="feat-item">
+            <span class="geo-icon geo-cyan">🔒</span>
+            <h3 data-i18n="sy2_t">Criterio humano protegido</h3>
+            <p data-i18n="sy2_d">Todo lo escrito fuera de los marcadores invisibles de inventario pertenece al equipo de diseño y nunca se toca.</p>
+          </div>
+          <div class="feat-item">
+            <span class="geo-icon geo-amber">⚠</span>
+            <h3 data-i18n="sy3_t">Sin borrados a ciegas</h3>
+            <p data-i18n="sy3_d">Componentes fantasma y links rotos se listan aparte bajo <em>Requires human review</em> para decidir con contexto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TWO-UP ELEVATED DARK CARDS (MCP + SKILL) -->
+    <section class="section" id="mcp">
+      <div class="wrap">
+        <div class="split-head">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;" data-i18n="mcp_eyebrow">PASO 3 · SERVIDOR MCP LOCAL + SKILL</span>
+            <h2 style="margin-bottom:0;" data-i18n="mcp_h2">Conectá tus agentes a la verdad del Design System</h2>
+          </div>
+          <p class="section-lead" data-i18n="mcp_p">
+            Con 4 herramientas MCP vía <span class="inline-code">stdio</span> y la <span class="inline-code">SKILL.md</span> incluida, Cursor, Claude Code o Antigravity consultan tus componentes reales antes de escribir UI y se auto-validan al terminar.
+          </p>
+        </div>
+
+        <div class="two-up">
+          <article class="dark-card">
+            <div>
+              <span class="eyebrow" style="color:var(--cyan);margin-bottom:8px;">ANTES DE DISEÑAR / PROTOTIPAR</span>
+              <h3 data-i18n="mc1_t">Contratos combinados en vivo</h3>
+              <p data-i18n="mc1_d"><code>list_components</code> y <code>get_component_contract</code> devuelven las props reales del código junto con tus reglas humanas Do/Don't y los ADRs del sistema.</p>
+            </div>
+            <div class="mini-white-ui">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong>get_component_contract("Button")</strong>
+                <span class="dot-badge ok">MCP · stdio</span>
+              </div>
+              <pre>{
+  "platforms": ["web", "mobile"],
+  "variants": ["primary", "secondary", "ghost", "danger", "outline"],
+  "crossPlatformNote": "mobile missing [outline]",
+  "humanUsageGuidance": "Do use at most one `primary` button per screen..."
+}</pre>
+            </div>
+          </article>
+
+          <article class="dark-card">
+            <div>
+              <span class="eyebrow" style="color:var(--green);margin-bottom:8px;">AL TERMINAR CADA PANTALLA</span>
+              <h3 data-i18n="mc2_t">Auto-chequeo de drift y sync</h3>
+              <p data-i18n="mc2_d"><code>check_drift</code> revisa solo los archivos recién editados (colores hardcodeados o variantes inválidas) y <code>get_design_md_updates</code> prepara el diff para PR.</p>
+            </div>
+            <div class="mini-white-ui">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong>check_drift(["src/Checkout.tsx"])</strong>
+                <span class="dot-badge err">2 issues</span>
+              </div>
+              <pre>{
+  "passed": false,
+  "issues": [
+    "Invalid variant \"neon\" on &lt;Button&gt;",
+    "Hardcoded hex color \"#DC2626\" at line 23"
+  ]
+}</pre>
+            </div>
+          </article>
+        </div>
+
+        <!-- Copyable setup tabs -->
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn active" data-tab="mcp-json" type="button" role="tab">1. MCP Config (JSON)</button>
+          <button class="tab-btn" data-tab="skill-md" type="button" role="tab">2. Agent Skill (SKILL.md)</button>
+          <button class="tab-btn" data-tab="init-cmd" type="button" role="tab">3. Bootstrap (init)</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-mcp-json">
+          <div class="code-panel">
+            <div class="code-panel-head">
+              <span>mcp.json · Antigravity / Cursor / Claude Code</span>
+              <button class="copy-mini" data-copy='{"mcpServers":{"design-system-doctor":{"command":"node","args":["/path/to/design-system-doctor/dist/mcp/server.js","/path/to/your-design-system"]}}}' type="button">Copy</button>
+            </div>
+            <pre><code>{
+  "mcpServers": {
+    "design-system-doctor": {
+      "command": "node",
+      "args": [
+        "/path/to/design-system-doctor/dist/mcp/server.js",
+        "/path/to/your-design-system"
+      ]
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-skill-md">
+          <div class="code-panel">
+            <div class="code-panel-head">
+              <span>skill/SKILL.md · Copiar en .agents/skills/ o .claude/skills/</span>
+              <button class="copy-mini" data-copy="cp skill/SKILL.md /path/to/your-repo/.agents/skills/design-system-doctor/SKILL.md" type="button">Copy</button>
+            </div>
+            <pre><code>1. Call list_components &amp; get_component_contract before writing UI.
+2. Consume semantic tokens only (never raw #HEX or darken/lighten).
+3. Run check_drift on touched files before finishing.
+4. Run get_design_md_updates when changing DS components and review diff with a human.</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-init-cmd">
+          <div class="code-panel">
+            <div class="code-panel-head">
+              <span>Primer arranque en cualquier repo existente</span>
+              <button class="copy-mini" data-copy="npx ds-doctor init --dry-run" type="button">Copy</button>
+            </div>
+            <pre><code># Vista previa de config + DESIGN.md generados desde tu código real
+npx ds-doctor init --dry-run
+
+# Escribir ds-doctor.config.json + DESIGN.md base
+npx ds-doctor init</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. RUN IN CI SECTION (4x2 TILES + FADING GITHUB PR CARD) -->
+    <section class="section" id="ci">
+      <div class="wrap">
+        <div class="ci-grid">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;" data-i18n="ci_eyebrow">PASO 4 · GOBERNANZA EN EQUIPO</span>
+            <h2 data-i18n="ci_h2">Corré en CI en cada Pull Request</h2>
+            <p class="section-lead" data-i18n="ci_p">
+              Enchufá <span class="inline-code">ds-doctor scan --ci --min-score 75</span> en tu pipeline para frenar desfasajes antes de mergear y subir el reporte HTML como artifact revisable por Diseño y Producto.
+            </p>
+            <div style="margin-top:26px;">
+              <span class="eyebrow" data-i18n="ci_int">SE INTEGRA CON</span>
+              <div class="tile-grid">
+                <div class="app-tile">GitHub</div>
+                <div class="app-tile">Cursor</div>
+                <div class="app-tile">Claude</div>
+                <div class="app-tile">Antigravity</div>
+                <div class="app-tile">Node 20+</div>
+                <div class="app-tile">Vitest</div>
+                <div class="app-tile">MUI / RN</div>
+                <div class="app-tile">shadcn</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pr-wrap">
+            <div class="pr-card" aria-label="Ejemplo de checks en Pull Request">
+              <div class="pr-head">
+                <span>Pull Request #142 · Add outline variant to Button</span>
+                <span class="dot-badge ok">CI checks</span>
+              </div>
+              <div class="pr-row">
+                <div class="pr-left"><span class="chk-ok">✓</span><span><strong>TypeScript AST</strong> — 9 components parsed across web &amp; mobile</span></div>
+                <span style="color:var(--light-muted);font-size:12px;">0.4s</span>
+              </div>
+              <div class="pr-row">
+                <div class="pr-left"><span class="chk-ok">✓</span><span><strong>Semantic Tokens</strong> — 0 hardcoded hex/rgb values in changed files</span></div>
+                <span style="color:var(--light-muted);font-size:12px;">0.1s</span>
+              </div>
+              <div class="pr-row">
+                <div class="pr-left"><span class="chk-ok">✓</span><span><strong>DESIGN.md Contract</strong> — inventory synced, Do/Don't preserved</span></div>
+                <span style="color:var(--light-muted);font-size:12px;">0.1s</span>
+              </div>
+              <div class="pr-row">
+                <div class="pr-left"><span class="chk-ok">✓</span><span><strong>Agent-Readiness Score</strong> — 88/100 (≥ 75 threshold)</span></div>
+                <span style="color:#005cc7;font-size:12px;font-weight:700;">HTML Artifact</span>
+              </div>
+              <div class="pr-row">
+                <div class="pr-left"><span class="chk-warn">!</span><span><strong>Platform Parity</strong> — mobile Button missing [outline] (review)</span></div>
+                <span style="color:var(--light-muted);font-size:12px;">warn</span>
+              </div>
+            </div>
+            <div class="pr-fade" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PRE-FOOTER CTA BAND -->
+    <div class="wrap">
+      <section class="cta-band">
+        <h2 data-i18n="cta_band_h2">Dejá de corregir el mismo desvío de UI dos veces.</h2>
+        <div class="cta-band-btns">
+          <a class="pill-btn pill-primary" href="./demo-report.html" data-i18n="cta_band_1">Explorar reporte demo</a>
+          <a class="pill-btn pill-outline" href="../README.md" data-i18n="cta_band_2">Leer README completo</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- 9. FAQ ACCORDION + PHILOSOPHY SIDE CARD -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <span class="eyebrow" style="margin-bottom:8px;">FAQ</span>
+        <h2 data-i18n="faq_h2">Preguntas frecuentes</h2>
+
+        <div class="faq-grid">
+          <div class="faq-box">
+            <details class="faq-item" open>
+              <summary data-i18n="q1">¿Envía el código de mi empresa a algún servidor o API de IA?</summary>
+              <div class="faq-body" data-i18n="a1">No. El escáner, el cálculo del puntaje, el reporte HTML y el servidor MCP corren 100% de forma local y determinística (0 llamadas a LLMs externos). Es seguro para repos privados bajo NDA.</div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="q2">¿Tengo que reescribir mi DESIGN.md si ya tengo uno?</summary>
+              <div class="faq-body" data-i18n="a2">No. El lector entiende encabezados Markdown naturales (como <code>### Button</code> y reglas <em>Do/Don't</em>). Los marcadores <code>&lt;!-- ds-doctor:inventory:start/end --&gt;</code> son opcionales y garantizan que <code>sync</code> nunca pise tus explicaciones humanas.</div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="q3">¿Qué pasa si mi repositorio viejo tiene cientos de colores hardcodeados?</summary>
+              <div class="faq-body" data-i18n="a3">Podés usar <code>ds-doctor scan --files ruta/del/archivo.tsx</code> (o la tool MCP <code>check_drift</code>) para auditar únicamente las pantallas nuevas que está tocando tu equipo o tu agente, sin chocar con la deuda histórica.</div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="q4">¿Funciona si tenemos bibliotecas separadas para Web y Mobile?</summary>
+              <div class="faq-body" data-i18n="a4">Sí. Soporta múltiples paquetes/plataformas desde v0.1 (por ejemplo, Web con MUI 7 y Mobile con React Native compartiendo tokens) y genera una tabla automática de paridad y diferencias de variantes.</div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="q5">¿Sirve si nuestro Design System vive solo en Figma?</summary>
+              <div class="faq-body" data-i18n="a5">Esta herramienta está enfocada en Design Systems que ya viven en código (o al menos exportan tokens a JSON/CSS para prototipar en código). Si el equipo trabaja 100% en Figma sin componentes en código, el primer paso es exportar tokens o construir la capa base en código.</div>
+            </details>
+          </div>
+
+          <aside class="side-quote">
+            <span class="eyebrow" style="color:var(--orange);margin-bottom:14px;" data-i18n="phil_eyebrow">PRINCIPIO DE DISEÑO</span>
+            <blockquote data-i18n="phil_quote">
+              “El código manda sobre qué existe. DESIGN.md guarda cuándo y cómo usarlo. Mantener esas dos mitades sincronizadas es lo que convierte a un Design System en una base confiable para humanos y agentes.”
+            </blockquote>
+            <div class="author-row">
+              <div class="avatar-badge" aria-hidden="true">JR</div>
+              <div>
+                <strong style="color:#fff;display:block;">Juan Sebastián Ruani</strong>
+                <span>Product Designer &amp; UX Engineer</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-cols">
+        <div>
+          <div class="brand" style="margin-bottom:10px;">
+            <span class="brand-mark" aria-hidden="true">🩺</span>
+            <span>design-system-doctor</span>
+          </div>
+          <p style="margin:0;font-size:13.5px;color:var(--text-dim);max-width:300px;" data-i18n="foot_desc">
+            Auditor determinístico, Agent-Readiness Score y servidor MCP local para Design Systems en código.
+          </p>
+        </div>
+        <div class="footer-col">
+          <span class="eyebrow" data-i18n="foot_c1">PRODUCTO</span>
+          <ul>
+            <li><a href="#diagnostico" data-i18n="nav_scan">Diagnóstico</a></li>
+            <li><a href="#score" data-i18n="nav_score">Puntaje 0–100</a></li>
+            <li><a href="#sync" data-i18n="nav_sync">Sync seguro</a></li>
+            <li><a href="#mcp" data-i18n="nav_mcp">MCP + Skill</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <span class="eyebrow" data-i18n="foot_c2">RECURSOS</span>
+          <ul>
+            <li><a href="./demo-report.html" data-i18n="nav_cta">Reporte demo HTML</a></li>
+            <li><a href="../README.md">README.md</a></li>
+            <li><a href="../DECISIONS.md">DECISIONS.md (ADRs)</a></li>
+            <li><a href="../skill/SKILL.md">skill/SKILL.md</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <span class="eyebrow" data-i18n="foot_c3">AUTOR</span>
+          <ul>
+            <li><a href="https://juan-ruani.vercel.app/" target="_blank" rel="noreferrer">Portfolio</a></li>
+            <li><a href="https://www.linkedin.com/in/jsruani" target="_blank" rel="noreferrer">LinkedIn</a></li>
+            <li><a href="https://github.com/juanseruani-bit/multiplatform-design-system" target="_blank" rel="noreferrer">Multiplatform DS Demo</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>design-system-doctor v0.1 · MIT License</span>
+        <span data-i18n="foot_note">Hecho por Juan Sebastián Ruani · 100% local y open-source</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll-reactive header CTA (like Chromatic: outlined at top -> solid blue when scrolled)
+    const navCta = document.getElementById("navCta");
+    window.addEventListener("scroll", () => {
+      navCta.classList.toggle("scrolled", window.scrollY > 360);
+    }, { passive: true });
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Copy buttons
+    document.querySelectorAll(".copy-mini").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          const prev = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => (btn.textContent = prev), 1400);
+        } catch {
+          btn.textContent = "Select";
+        }
+      });
+    });
+
+    // Bilingual ES / EN toggle
+    const en = {
+      nav_scan: "Scan",
+      nav_score: "Score",
+      nav_sync: "Safe Sync",
+      nav_mcp: "MCP + AI",
+      nav_ci: "CI",
+      nav_faq: "FAQ",
+      nav_cta: "Demo report",
+      hero_h1: "Anti-drift checks for AI-ready Design Systems",
+      hero_sub: "Audit tokens, components, and <code>DESIGN.md</code> in seconds, get an Agent-Readiness Score (0–100), and expose real component contracts via local MCP so AI agents stop inventing UI.",
+      hero_cta1: "Open interactive demo report",
+      hero_micro: "100% local · Open-Source · No code leaves your machine",
+      hero_cta2: "See how it works",
+      callout_t: "Deterministic scan (0 AI tokens)",
+      callout_d: "Tested on MUI/React Native monorepos and Tailwind/shadcn apps.",
+      strip_label: "WORKS WITH YOUR DAILY STACK",
+      s1_eyebrow: "STEP 1 · 1-COMMAND DIAGNOSTIC",
+      s1_h2: "Spot every drift issue with zero config",
+      s1_p: "Point the scanner at your repo to parse real components with the official TypeScript Compiler API, check Light/Dark token parity, and compare every variant against <span class='inline-code'>DESIGN.md</span>.",
+      f1_t: "Zero-config auto-detection",
+      f1_d: "Detects Web/Mobile monorepos and Tailwind/shadcn apps automatically, or reads an optional <code>ds-doctor.config.json</code>.",
+      f2_t: "Official TypeScript AST",
+      f2_d: "Reads real interfaces, union variants, and <code>cva()</code> definitions cleanly across MUI, Radix, Base UI, and React Native.",
+      f3_t: "3 token formats supported",
+      f3_d: "Parses CSS custom properties (<code>--*</code>), nested semantic JSON, and W3C Design Tokens (<code>$value</code>), plus catches <code>#HEX</code> and <code>darken()</code>.",
+      f4_t: "Light / Dark parity",
+      f4_d: "Flags semantic keys present in light mode that are missing in dark mode before they break surfaces in production.",
+      f5_t: "Web vs Mobile parity",
+      f5_d: "Shows which components are shared, which are platform-specific, and where variants diverge between platforms.",
+      f6_t: "Focused checks without legacy noise",
+      f6_d: "Use <code>--files</code> to check only newly edited screens without fighting years of legacy repo debt.",
+      score_eyebrow: "AGENT-READINESS SCORE · 0–100",
+      score_h2: "How ready is your Design System for AI agents?",
+      score_p: "Every point measures whether a coding agent can use your system today without guessing props, breaking dark mode, or ignoring ADRs. Also outputs the <strong>Top 3 fastest actions</strong> to improve your score.",
+      m1: "Foundation: no agent contract",
+      m2: "Emerging: solid code, needs docs",
+      m3: "Governed: active docs, minor drift",
+      m4: "Agent-Ready: reliable for AI & team",
+      bar1: "Zero Drift",
+      bar2: "Docs & ADRs",
+      bar3: "Tokens",
+      bar4: "States & A11y",
+      score_caption: "Weighted from a Product Design perspective: highest weight rewards zero drift between code and <code>DESIGN.md</code>.",
+      sync_eyebrow: "STEP 2 · SAFE SYNCHRONIZATION",
+      sync_h2: "Update DESIGN.md without losing human rules",
+      sync_p: "Code owns <strong>what exists</strong>; <span class='inline-code'>DESIGN.md</span> owns <strong>when and how to use it</strong>. <span class='inline-code'>ds-doctor sync</span> previews diffs first and only updates marked inventory blocks, preserving all human <em>Do/Don't</em> guidance.",
+      sy1_t: "Dry-run by default",
+      sy1_d: "Never overwrites docs silently. Review the exact diff first and apply explicitly with <code>--write</code>.",
+      sy2_t: "Human guidance protected",
+      sy2_d: "Everything written outside invisible inventory markers belongs to your design team and is never modified.",
+      sy3_t: "No blind deletions",
+      sy3_d: "Ghost components and broken links are listed under <em>Requires human review</em> so your team decides safely.",
+      mcp_eyebrow: "STEP 3 · LOCAL MCP SERVER + SKILL",
+      mcp_h2: "Connect your coding agents to real Design System truth",
+      mcp_p: "With 4 local <span class='inline-code'>stdio</span> MCP tools and the included <span class='inline-code'>SKILL.md</span>, Cursor, Claude Code, and Antigravity query real components before building UI and self-check drift afterward.",
+      mc1_t: "Combined live contracts",
+      mc1_d: "<code>list_components</code> and <code>get_component_contract</code> return exact code props together with human Do/Don't guidance and ADRs.",
+      mc2_t: "Self-check drift & sync",
+      mc2_d: "<code>check_drift</code> checks only newly edited files for hardcoded colors or invalid variants, and <code>get_design_md_updates</code> prepares safe PR diffs.",
+      ci_eyebrow: "STEP 4 · TEAM GOVERNANCE",
+      ci_h2: "Run in CI on every Pull Request",
+      ci_p: "Add <span class='inline-code'>ds-doctor scan --ci --min-score 75</span> to catch drift before merge and upload the offline HTML report as a PR artifact for Design and Product.",
+      ci_int: "INTEGRATES WITH",
+      cta_band_h2: "Stop fixing the same UI drift twice.",
+      cta_band_1: "Explore demo report",
+      cta_band_2: "Read full README",
+      faq_h2: "Frequently asked questions",
+      q1: "Does it send my company's source code to an external server or LLM?",
+      a1: "No. The scanner, scorer, HTML report, and MCP server run 100% locally and deterministically (zero external LLM calls). Safe for private repositories under NDA.",
+      q2: "Do I have to rewrite my existing DESIGN.md?",
+      a2: "No. The reader parses natural Markdown headings (like <code>### Button</code> and <em>Do/Don't</em> lists). Optional <code>&lt;!-- ds-doctor:inventory:start/end --&gt;</code> markers ensure <code>sync</code> never overwrites human guidance.",
+      q3: "What if our older repo has hundreds of legacy hardcoded colors?",
+      a3: "Use <code>ds-doctor scan --files path/to/file.tsx</code> (or the MCP tool <code>check_drift</code>) to validate only the new screens your team or agent just touched.",
+      q4: "Does it work with separate Web and Mobile component libraries?",
+      a4: "Yes. Multi-platform packages (such as MUI 7 on web and React Native on mobile sharing semantic tokens) are supported out of the box with an automatic parity matrix.",
+      q5: "Does it work if our Design System only lives in Figma?",
+      a5: "This tool targets Design Systems in code (or teams exporting tokens from Figma to JSON/CSS for code prototyping). If everything lives strictly in Figma, start by exporting tokens or building a code layer first.",
+      phil_eyebrow: "DESIGN PRINCIPLE",
+      phil_quote: "“Code owns what exists. DESIGN.md owns when and how to use it. Keeping both halves in sync is what makes a Design System reliable for humans and AI agents.”",
+      foot_desc: "Deterministic drift auditor, Agent-Readiness Score, and local MCP server for Design Systems in code.",
+      foot_c1: "PRODUCT",
+      foot_c2: "RESOURCES",
+      foot_c3: "AUTHOR",
+      foot_note: "Built by Juan Sebastián Ruani · 100% local and open-source"
+    };
+
+    const i18nNodes = Array.from(document.querySelectorAll("[data-i18n]"));
+    const esPerNode = i18nNodes.map((el) => el.innerHTML);
+
+    let lang = "es";
+    const langToggle = document.getElementById("langToggle");
+    langToggle.addEventListener("click", () => {
+      lang = lang === "es" ? "en" : "es";
+      document.documentElement.lang = lang;
+      langToggle.textContent = lang === "es" ? "EN" : "ES";
+      i18nNodes.forEach((el, idx) => {
+        const k = el.dataset.i18n;
+        if (lang === "en" && en[k]) el.innerHTML = en[k];
+        else el.innerHTML = esPerNode[idx];
+      });
+    });
+  </script>
+</body>
+</html>
